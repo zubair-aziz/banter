@@ -1,5 +1,8 @@
 # 💬 Banter
 
+[![CI](https://github.com/zubair-aziz/banter/actions/workflows/ci.yml/badge.svg)](https://github.com/zubair-aziz/banter/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-purple.svg)](LICENSE)
+
 **Open-source, self-hosted team chat** — channels, DMs, threads, reactions, mentions, file
 sharing, search, and real-time presence. Built with Django, Django Channels, and Vue 3.
 
