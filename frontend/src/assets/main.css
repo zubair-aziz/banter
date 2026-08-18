@@ -1,0 +1,54 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body,
+#app {
+  height: 100%;
+}
+
+body {
+  @apply bg-white text-gray-900 antialiased;
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-thumb {
+  @apply rounded bg-gray-300;
+}
+.sidebar-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+@layer components {
+  .mention {
+    @apply rounded bg-banter-mention px-0.5 font-medium text-yellow-900;
+  }
+  .message-content p {
+    @apply my-0.5 leading-relaxed;
+  }
+  .message-content a {
+    @apply text-blue-600 hover:underline;
+  }
+  .message-content code {
+    @apply rounded border border-gray-200 bg-gray-100 px-1 py-0.5 text-[13px] text-pink-600;
+  }
+  .message-content pre {
+    @apply my-1 overflow-x-auto rounded-lg bg-gray-900 p-3 text-[13px] text-gray-100;
+  }
+  .message-content pre code {
+    @apply border-0 bg-transparent p-0 text-inherit;
+  }
+  .message-content ul {
+    @apply my-1 list-disc pl-5;
+  }
+  .message-content ol {
+    @apply my-1 list-decimal pl-5;
+  }
+  .message-content blockquote {
+    @apply my-1 border-l-4 border-gray-300 pl-3 text-gray-600;
+  }
+}

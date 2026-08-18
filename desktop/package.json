@@ -1,0 +1,35 @@
+{
+  "name": "banter-desktop",
+  "productName": "Banter",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Banter desktop app — open-source team chat",
+  "author": "Banter Contributors",
+  "license": "MIT",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder --win"
+  },
+  "devDependencies": {
+    "electron": "^34.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "dev.banter.desktop",
+    "productName": "Banter",
+    "files": ["src/**/*", "assets/**/*"],
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": ["nsis", "portable"],
+      "icon": "assets/icon.png"
+    },
+    "nsis": {
+      "oneClick": true,
+      "deleteAppDataOnUninstall": false
+    }
+  }
+}

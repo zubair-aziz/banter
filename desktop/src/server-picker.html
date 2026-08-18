@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Banter — Connect to your server</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(160deg, #2b2138 0%, #1d1526 100%);
+        font-family: "Segoe UI", system-ui, sans-serif;
+        color: #f4f1f8;
+      }
+      .card {
+        width: 420px;
+        padding: 40px 36px;
+        border-radius: 16px;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        text-align: center;
+      }
+      .logo {
+        font-size: 40px;
+      }
+      h1 {
+        margin: 10px 0 4px;
+        font-size: 24px;
+        letter-spacing: -0.02em;
+      }
+      p.sub {
+        color: rgba(244, 241, 248, 0.65);
+        font-size: 14px;
+        margin-bottom: 26px;
+      }
+      label {
+        display: block;
+        text-align: left;
+        font-size: 12px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: rgba(244, 241, 248, 0.55);
+        margin-bottom: 6px;
+      }
+      input {
+        width: 100%;
+        padding: 11px 14px;
+        border-radius: 8px;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        background: rgba(0, 0, 0, 0.25);
+        color: #fff;
+        font-size: 15px;
+        outline: none;
+      }
+      input:focus {
+        border-color: #7c3aed;
+      }
+      button {
+        width: 100%;
+        margin-top: 16px;
+        padding: 11px;
+        border: none;
+        border-radius: 8px;
+        background: #7c3aed;
+        color: #fff;
+        font-size: 15px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      button:hover {
+        background: #6d28d9;
+      }
+      button:disabled {
+        opacity: 0.6;
+        cursor: default;
+      }
+      .error {
+        margin-top: 14px;
+        font-size: 13px;
+        color: #fda4af;
+        min-height: 18px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <div class="logo">💬</div>
+      <h1>Banter</h1>
+      <p class="sub">Connect to your self-hosted Banter server</p>
+      <label for="server">Server address</label>
+      <input id="server" type="text" placeholder="https://chat.yourcompany.com" spellcheck="false" />
+      <button id="connect">Connect</button>
+      <div class="error" id="error"></div>
+    </div>
+    <script>
+      const input = document.getElementById("server");
+      const button = document.getElementById("connect");
+      const error = document.getElementById("error");
+
+      const params = new URLSearchParams(location.search);
+      if (params.get("error")) error.textContent = params.get("error");
+
+      window.banterDesktop.getInfo().then((info) => {
+        if (!input.value) input.value = info.defaultServer;
+      });
+
+      async function connect() {
+        error.textContent = "";
+        button.disabled = true;
+        button.textContent = "Connecting…";
+        const result = await window.banterDesktop.setServer(input.value);
+        if (!result.ok) {
+          error.textContent = result.error;
+          button.disabled = false;
+          button.textContent = "Connect";
+        }
+      }
+
+      button.addEventListener("click", connect);
+      input.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") connect();
+      });
+      input.focus();
+    </script>
+  </body>
+</html>
